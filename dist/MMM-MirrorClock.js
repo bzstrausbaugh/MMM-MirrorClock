@@ -2279,10 +2279,18 @@
 
 	var classes = {"rootContainer":"MMM-MirrorClock__rootContainer___Z8gey"};
 
+	const DEFAULT_DATE_STYLE = {
+	    fontSize: '1.75rem',
+	    fontWeight: 300,
+	    color: '#cccccc',
+	    marginBottom: '0.25rem',
+	    letterSpacing: '0.02em',
+	};
 	const Clock = ({ showSeconds = false, hour12 = true, }) => {
 	    const dateRef = reactExports.useRef(null);
 	    const timeRef = reactExports.useRef(null);
 	    const periodRef = reactExports.useRef(null);
+	    const [dateStyle, setDateStyle] = reactExports.useState(DEFAULT_DATE_STYLE);
 	    reactExports.useEffect(() => {
 	        let timeoutId;
 	        let lastDateString = '';
@@ -2318,6 +2326,18 @@
 	            const currentDateString = dateFormatter.format(now);
 	            if (dateRef.current && currentDateString !== lastDateString) {
 	                dateRef.current.textContent = currentDateString;
+	                if (currentDateString.length > 20) {
+	                    setDateStyle({
+	                        fontSize: '1.5rem',
+	                        fontWeight: 300,
+	                        color: '#cccccc',
+	                        marginBottom: '0.25rem',
+	                        letterSpacing: '0.02em',
+	                    });
+	                }
+	                else {
+	                    setDateStyle(DEFAULT_DATE_STYLE);
+	                }
 	                lastDateString = currentDateString;
 	            }
 	            // 3. Sleep until the exact start of the next second or minute
@@ -2346,13 +2366,7 @@
 	            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
 	            userSelect: 'none',
 	            lineHeight: 1.1,
-	        }, children: [jsxRuntimeExports.jsx("div", { ref: dateRef, style: {
-	                    fontSize: '1.75rem',
-	                    fontWeight: 300,
-	                    color: '#cccccc',
-	                    marginBottom: '0.25rem',
-	                    letterSpacing: '0.02em',
-	                } }), jsxRuntimeExports.jsxs("div", { style: { display: 'flex', alignItems: 'baseline' }, children: [jsxRuntimeExports.jsx("span", { ref: timeRef, style: {
+	        }, children: [jsxRuntimeExports.jsx("div", { ref: dateRef, style: dateStyle }), jsxRuntimeExports.jsxs("div", { style: { display: 'flex', alignItems: 'baseline' }, children: [jsxRuntimeExports.jsx("span", { ref: timeRef, style: {
 	                            fontSize: '5.5rem',
 	                            fontWeight: 200,
 	                            fontVariantNumeric: 'tabular-nums', // Prevents horizontal shift as digits change

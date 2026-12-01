@@ -1,4 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+const DEFAULT_DATE_STYLE = {
+  fontSize: '1.75rem',
+  fontWeight: 300,
+  color: '#cccccc',
+  marginBottom: '0.25rem',
+  letterSpacing: '0.02em',
+};
 
 const Clock = ({
   showSeconds = false,
@@ -10,6 +18,7 @@ const Clock = ({
   const dateRef = useRef<HTMLDivElement>(null);
   const timeRef = useRef<HTMLDivElement>(null);
   const periodRef = useRef<HTMLDivElement>(null);
+  const [dateStyle, setDateStyle] = useState<any>(DEFAULT_DATE_STYLE);
 
   useEffect(() => {
     let timeoutId: any;
@@ -53,6 +62,18 @@ const Clock = ({
       const currentDateString = dateFormatter.format(now);
       if (dateRef.current && currentDateString !== lastDateString) {
         dateRef.current.textContent = currentDateString;
+        let style = {};
+        if (currentDateString.length > 20) {
+          setDateStyle({
+            fontSize: '1.5rem',
+            fontWeight: 300,
+            color: '#cccccc',
+            marginBottom: '0.25rem',
+            letterSpacing: '0.02em',
+          });
+        } else {
+          setDateStyle(DEFAULT_DATE_STYLE);
+        }
         lastDateString = currentDateString;
       }
 
@@ -93,16 +114,7 @@ const Clock = ({
       }}
     >
       {/* Date Display */}
-      <div
-        ref={dateRef}
-        style={{
-          fontSize: '1.75rem',
-          fontWeight: 300,
-          color: '#cccccc',
-          marginBottom: '0.25rem',
-          letterSpacing: '0.02em',
-        }}
-      />
+      <div ref={dateRef} style={dateStyle} />
 
       {/* Time Display */}
       <div style={{ display: 'flex', alignItems: 'baseline' }}>
